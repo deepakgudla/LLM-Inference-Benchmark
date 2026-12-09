@@ -91,3 +91,10 @@ qwen-bench --runs 1 --max-tokens 64 --concurrency-levels 1,2 --output-dir result
 | [Development](docs/development.md) | Tests, lint, common changes |
 | [History](docs/history.md) | Earlier experiments |
 | [Roadmap](docs/roadmap.md) | Status and next steps |
+
+## metrics
+
+![grafana-dashboard](grafana/grafana-dashboard-qwen-llm-inference-benchmark.png)   
+
+
+![latency](my_charts/latency.png)   
