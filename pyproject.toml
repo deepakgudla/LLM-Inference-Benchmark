@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-benchmarks"
+version = "0.1.0"
+description = "Benchmarking and observability for Qwen inference on llama.cpp"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["requests", "flask", "prometheus-client"]
+
+[project.optional-dependencies]
+charts = ["matplotlib"]
+dev = ["pytest", "ruff", "matplotlib"]
+
+[project.scripts]
+qwen-bench = "qwen_benchmarks.benchmark.cli:main"
+qwen-exporter = "qwen_benchmarks.exporter.__main__:main"
+qwen-engine-bench = "qwen_benchmarks.engine.cli:main"
+qwen-charts = "qwen_benchmarks.make_charts:main"
+qwen-doctor = "qwen_benchmarks.doctor:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

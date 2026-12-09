@@ -1,0 +1,38 @@
+# Host networking lets the same configs work with or without Docker
+# (Linux, or Docker Engine inside WSL2).
+name: qwen-benchmark
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    network_mode: host
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.0.2
+    network_mode: host
+    volumes:
+      - ../grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+      - ../grafana/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ../grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+  # Optional: needs the NVIDIA Container Toolkit. Start with --profile exporter.
+  exporter:
+    profiles: [exporter]
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    network_mode: host
+    gpus: all
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: utility
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:
