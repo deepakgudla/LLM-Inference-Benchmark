@@ -91,8 +91,3 @@ qwen-bench --runs 1 --max-tokens 64 --concurrency-levels 1,2 --output-dir result
 | [Development](docs/development.md) | Tests, lint, common changes |
 | [History](docs/history.md) | Earlier experiments |
 | [Roadmap](docs/roadmap.md) | Status and next steps |
-
-## License
-
-No license has been specified. Add a `LICENSE` file before publishing the repository.
-Record the model's license separately if you redistribute weights or derived artifacts.

@@ -8,7 +8,6 @@
 - [Failures](#failures)
 - [qwen-charts](#qwen-charts)
 
-Engine benchmarks are described in [engine.md](engine.md).
 
 ## qwen-bench
 
