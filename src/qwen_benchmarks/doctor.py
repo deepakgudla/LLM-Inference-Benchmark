@@ -152,7 +152,7 @@ def main() -> None:
     parser.add_argument("--grafana", default="http://127.0.0.1:3000")
     parser.add_argument("--skip-grafana", action="store_true")
     args = parser.parse_args()
-    auth = (os.getenv("GRAFANA_USER", "admin"), os.getenv("GRAFANA_PASSWORD", "admin"))
+    auth = (os.getenv("GRAFANA_USER", "admin"), os.getenv("GRAFANA_PASSWORD", "grafana"))
 
     report = Report()
     report.check("GPU", check_gpu, "nvidia-smi must work in this terminal")
